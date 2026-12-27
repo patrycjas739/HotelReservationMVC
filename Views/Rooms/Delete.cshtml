@@ -1,0 +1,74 @@
+@model HotelReservationMVC.Models.Room
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h1>Delete</h1>
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <h4>@Model.RoomNumber</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-3">
+            @Html.DisplayNameFor(model => model.RoomNumber)
+        </dt>
+        <dd class = "col-sm-9">
+            @Html.DisplayFor(model => model.RoomNumber)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-3">
+            @Html.DisplayNameFor(model => model.Type)
+        </dt>
+        <dd class = "col-sm-9">
+            @Html.DisplayFor(model => model.Type)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-3">
+            @Html.DisplayNameFor(model => model.PricePerNight)
+        </dt>
+        <dd class = "col-sm-9">
+            @Html.DisplayFor(model => model.PricePerNight)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-3">
+            @Html.DisplayNameFor(model => model.Capacity)
+        </dt>
+        <dd class = "col-sm-9">
+            @Html.DisplayFor(model => model.Capacity)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-3">
+            @Html.DisplayNameFor(model => model.HotelId)
+        </dt>
+        <dd class = "col-sm-9">
+            @Html.DisplayFor(model => model.HotelId)
+        </dd>
+    </dl>
+    @* <dl class="row">
+        <dt class = "col-sm-3">
+            @Html.DisplayNameFor(model => model.Hotel)
+        </dt>
+        <dd class = "col-sm-9">
+            @Html.DisplayFor(model => model.Hotel)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-3">
+            @Html.DisplayNameFor(model => model.Reservations)
+        </dt>
+        <dd class = "col-sm-9">
+            @Html.DisplayFor(model => model.Reservations)
+        </dd>
+    </dl> *@
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Delete" class="btn btn-danger" /> |
+        <a asp-action="Index">Back to List</a>
+    </form>
+</div>

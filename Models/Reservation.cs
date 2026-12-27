@@ -9,15 +9,15 @@ namespace HotelReservationMVC.Models
 
         public int Id { get; set; }
 
-        [Required(ErrorMessage = "Data zameldowania jest wymagana.")]
+        [Required(ErrorMessage = "Check-in date is required.")]
         [DataType(DataType.Date)]
         public DateTime CheckInDate { get; set; }
 
-        [Required(ErrorMessage = "Data wyjazdu jest wymagana.")]
+        [Required(ErrorMessage = "Check-out date is required.")]
         [DataType(DataType.Date)]
         public DateTime CheckOutDate { get; set; }
 
-        [Required(ErrorMessage = "Imię i nazwisko gościa jest wymagane.")]
+        [Required(ErrorMessage = "Guest name is required.")]
         [StringLength(100)]
         public string GuestName { get; set; } = string.Empty;
 
@@ -25,7 +25,7 @@ namespace HotelReservationMVC.Models
         public decimal TotalPrice { get; set; }
 
         [StringLength(30)]
-        public string Status { get; set; } = "Potwierdzona";
+        public string Status { get; set; } = "Confirmed";
 
         public int RoomId { get; set; }
         public Room? Room { get; set; }

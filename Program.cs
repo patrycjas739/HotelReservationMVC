@@ -49,4 +49,12 @@ using (var scope = app.Services.CreateScope())
     await DbInitializer.SeedAsync(scope.ServiceProvider);
 }
 
+// Ujednolicenie formatowania liczb zmiennoprzecinkowych (kropka jako separator)
+// Rozwiązuje konflikt między walidacją po stronie przegladarki (HTML5/jQuery wysyla kropke)
+// a parsowaniem po stronie serwera na polskim systemie (ASP.NET chce przecinka)
+var cultureInfo = new System.Globalization.CultureInfo("en-US");
+System.Globalization.CultureInfo.DefaultThreadCurrentCulture = cultureInfo;
+System.Globalization.CultureInfo.DefaultThreadCurrentUICulture = cultureInfo;
+
+
 app.Run();

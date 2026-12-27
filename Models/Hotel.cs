@@ -7,23 +7,23 @@ namespace HotelReservationMVC.Models
 
         public int Id { get; set; }
 
-        [Required(ErrorMessage = "Nazwa hotelu jest wymagana.")]
-        [StringLength(100, ErrorMessage = "Nazwa hotelu nie może przekraczać 100 znaków.")]
+        [Required(ErrorMessage = "Name is required.")]
+        [StringLength(100, ErrorMessage = "Name cannot exceed 100 characters.")]
         public string Name { get; set; }
 
-        [Required(ErrorMessage = "Miasto jest wymagane.")]
+        [Required(ErrorMessage = "City is required.")]
         [StringLength(60)]
         public string City { get; set; }
 
-        [Required(ErrorMessage = "Adres hotelu jest wymagany.")]
-        [StringLength(200, ErrorMessage = "Adres hotelu nie może przekraczać 200 znaków.")]
+        [Required(ErrorMessage = "Address is required.")]
+        [StringLength(200, ErrorMessage = "Address cannot exceed 200 characters.")]
         public string Address { get; set; }
 
-        [Required(ErrorMessage = "Liczba gwiazdek jest wymagana.")]
-        [Range(1, 5, ErrorMessage = "Liczba gwiazdek musi być z zakresu 1-5.")]
+        [Required(ErrorMessage = "Number of stars is required.")]
+        [Range(1, 5, ErrorMessage = "Number of stars must be between 1 and 5.")]
         public int Stars { get; set; }
 
-        [StringLength(1000, ErrorMessage = "Opis hotelu nie może przekraczać 1000 znaków.")]
+        [StringLength(1000, ErrorMessage = "Description cannot exceed 1000 characters.")]
         public string? Description { get; set; }
 
         public ICollection<Room> Rooms { get; set; } = new List<Room>();
